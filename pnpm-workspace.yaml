@@ -1,0 +1,9 @@
+permissions:
+  '@lightning-js/lightning':
+    skills: true
+  tsdown:
+    skills: true
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills

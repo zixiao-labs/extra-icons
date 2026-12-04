@@ -1,0 +1,32 @@
+name: Publish portal documents
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.docsignore'
+      - '.gitignore'
+      - '.github/workflows/publish-docs.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: portal-docs-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: vars.PORTAL_DOCS_ENABLED == 'true' && github.repository == 'zixiao-labs/extra-icons' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: docs-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zixiao-labs/portal/.github/actions/publish-docs@c7f0d098b8bd6cc6d1d890a7ffce41a72fa75800

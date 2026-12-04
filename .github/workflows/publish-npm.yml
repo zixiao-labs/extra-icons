@@ -1,0 +1,64 @@
+name: Publish npm package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact stable package.json version (for example, 1.0.0)
+        type: string
+        required: true
+      dry-run:
+        description: Validate the package without publishing
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'zixiao-labs/extra-icons' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check the release version
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          node --input-type=commonjs -e '
+            const { version } = require("./package.json");
+            if (!/^\d+\.\d+\.\d+$/.test(version) || version !== process.env.EXPECTED_VERSION) {
+              console.error("Expected a stable release of", version);
+              process.exit(1);
+            }
+          '
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck, build, test and pack
+        run: pnpm pack --pack-destination "$RUNNER_TEMP"
+      - name: Publish the checked tarball
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          tarball="$RUNNER_TEMP/zixiao-labs-extra-icons-$EXPECTED_VERSION.tgz"
+          if [ "$DRY_RUN" = "false" ]; then
+            npm publish "$tarball"
+          else
+            npm publish --dry-run "$tarball"
+          fi

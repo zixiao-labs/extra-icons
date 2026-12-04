@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "portal-docs-publishing": {
+      "source": "zixiao-labs/portal",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/portal-docs-publishing/SKILL.md",
+      "computedHash": "d2c014688976fdd9dc2ce473f59ec03e574eb3d72ebbfdff5a9c7ec5f32fb204"
+    },
+    "portal-mcp": {
+      "source": "zixiao-labs/portal",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/portal-mcp/SKILL.md",
+      "computedHash": "3865bf971af0e87196855a190b2bb605e33d1db6757d08e5814f1737894719d3"
+    }
+  }
+}

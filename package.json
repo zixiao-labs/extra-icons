@@ -1,0 +1,48 @@
+{
+  "name": "@zixiao-labs/extra-icons",
+  "version": "1.0.0",
+  "description": "React SVG icons inspired by traditional Chinese decorative motifs.",
+  "homepage": "https://github.com/zixiao-labs/extra-icons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zixiao-labs/extra-icons.git"
+  },
+  "bugs": "https://github.com/zixiao-labs/extra-icons/issues",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsdown",
+    "test": "lightning run",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm run typecheck && pnpm run build && pnpm test"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@lightning-js/lightning": "^3.2.1",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2"
+  }
+}

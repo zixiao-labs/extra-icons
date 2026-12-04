@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "@zixiao-labs/extra-icons",
+  "description": "React SVG icons inspired by traditional Chinese decorative motifs, with bold and outline variants of the Hidden Eight Immortals symbols.",
+  "folders": ["docs"],
+  "rules": [
+    "Import the named icon components and IconProps from @zixiao-labs/extra-icons.",
+    "Use the Outline-suffixed component for the fine-line variant.",
+    "Leave decorative icons unlabeled; use aria-label or aria-labelledby when the icon itself conveys meaning."
+  ]
+}
