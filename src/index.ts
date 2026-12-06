@@ -8,3 +8,18 @@ export { EightImmortalsFishDrum, EightImmortalsFishDrumOutline } from "./eight-i
 export { EightImmortalsFlowerBasket, EightImmortalsFlowerBasketOutline } from "./eight-immortals/flower-basket";
 export { EightImmortalsJadeClappers, EightImmortalsJadeClappersOutline } from "./eight-immortals/jade-clappers";
 export { EightImmortalsFlute, EightImmortalsFluteOutline } from "./eight-immortals/flute";
+
+export {
+  BaguaQian,
+  BaguaKun,
+  BaguaZhen,
+  BaguaXun,
+  BaguaKan,
+  BaguaLi,
+  BaguaGen,
+  BaguaDui,
+  BaguaYangLine,
+  BaguaYinLine,
+  BaguaHexagram,
+} from "./bagua";
+export type { BaguaHexagramProps, BaguaLine, BaguaTrigramName } from "./bagua";
